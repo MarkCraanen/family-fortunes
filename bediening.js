@@ -265,6 +265,17 @@ document.getElementById('btn-sound').addEventListener('click', (e) => {
         : '<i class="ph-duotone ph-speaker-slash" style="margin-right: 6px; font-size: 1.2rem;"></i>Geluid';
 });
 
+// Force manual sync to other screens
+document.getElementById('btn-force-sync').addEventListener('click', () => {
+    game.syncState();
+
+    // Visual feedback
+    const btn = document.getElementById('btn-force-sync');
+    const oldHtml = btn.innerHTML;
+    btn.innerHTML = '<i class="ph-bold ph-check" style="margin-right: 6px;"></i>Verzonden!';
+    setTimeout(() => btn.innerHTML = oldHtml, 2000);
+});
+
 // Reset game
 document.getElementById('btn-reset-game').addEventListener('click', () => {
     if (confirm('Weet je zeker dat je het hele spel wilt resetten? Alle rondes, scores en antwoorden worden gewist!')) {
